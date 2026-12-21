@@ -1,4 +1,4 @@
-# erickscur.com.br — Caddy na Railway (equivale ao .htaccess da HostGator).
+# erickscur.com.br — Caddy na Railway.
 # A Railway termina o HTTPS na borda e passa a porta em $PORT.
 {
 	admin off
@@ -16,6 +16,14 @@
 	# www → sem www (endereço canônico: https://erickscur.com.br)
 	@www header_regexp host Host ^www\.(.+)$
 	redir @www https://{re.host.1}{uri} permanent
+
+	# endereços sem .html: o antigo redireciona para o limpo (o Google e links já publicados usam o antigo)
+	@indice path_regexp idx ^(.*/)index\.html$
+	redir @indice {re.idx.1} permanent
+	@comhtml path_regexp ext ^/(links|projetos/[a-z0-9-]+)(\.html|/|\.html/)$
+	redir @comhtml /{re.ext.1} permanent
+	redir /projetos /#projetos permanent
+	redir /projetos/ /#projetos permanent
 
 	# ferramentas, material de revisão e arquivos ocultos não são o site
 	@privado path /scripts/* /revisao/* /README.md *.py *.mp4 /.* /Caddyfile /Dockerfile
@@ -39,9 +47,10 @@
 	header @imagens Cache-Control "public, max-age=2592000"
 	@manifest path *.webmanifest
 	header @manifest Cache-Control "public, max-age=604800"
-	@html path / *.html
+	@html path / *.html /links /projetos/*
 	header @html Cache-Control "no-cache"
 
+	try_files {path} {path}.html
 	file_server
 
 	handle_errors {

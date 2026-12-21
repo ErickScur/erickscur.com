@@ -1,35 +1,31 @@
 <a href="https://erickscur.com.br"><img width="100%" alt="Do localhost para erickscur.com.br" src="docs/readme/banner.svg"></a>
 
-<a href="https://erickscur.com.br"><img width="100%" alt="Abrir o site: erickscur.com.br, hospedado na HostGator" src="docs/readme/site.svg"></a>
-
-<p align="center"><b>Meu portfólio pessoal, no ar em <a href="https://erickscur.com.br">erickscur.com.br</a> e hospedado na HostGator.</b><br>HTML, CSS e JavaScript puros: sem framework, sem build, sem servidor de aplicação.</p>
-
-<img width="100%" alt="5 estudos de caso, 3 frentes, 0 framework, 0 etapa de build" src="docs/readme/numeros.svg">
+<p align="center"><b>Meu portfólio pessoal, no ar em <a href="https://erickscur.com.br">erickscur.com.br</a>.</b><br>HTML, CSS e JavaScript puros: sem framework e sem build.</p>
 
 ## Os estudos de caso
 
 Cada projeto do site tem uma ilustração animada e um estudo de caso: o problema, o que eu decidi, o que mudou. Clique para abrir.
 
-<a href="https://erickscur.com.br/projetos/nerso.html"><img width="49%" alt="Nerso" src="docs/readme/caso-nerso.svg"></a>
-<a href="https://erickscur.com.br/projetos/reels-pipeline.html"><img width="49%" alt="Reels Pipeline" src="docs/readme/caso-reels.svg"></a>
+<a href="https://erickscur.com.br/projetos/nerso"><img width="49%" alt="Nerso" src="docs/readme/caso-nerso.svg"></a>
+<a href="https://erickscur.com.br/projetos/reels-pipeline"><img width="49%" alt="Reels Pipeline" src="docs/readme/caso-reels.svg"></a>
 
-<a href="https://erickscur.com.br/projetos/consultores.html"><img width="49%" alt="Juntos360" src="docs/readme/caso-juntos.svg"></a>
-<a href="https://erickscur.com.br/projetos/candidatus.html"><img width="49%" alt="Candidatus" src="docs/readme/caso-candidatus.svg"></a>
+<a href="https://erickscur.com.br/projetos/consultores"><img width="49%" alt="Juntos360" src="docs/readme/caso-juntos.svg"></a>
+<a href="https://erickscur.com.br/projetos/candidatus"><img width="49%" alt="Candidatus" src="docs/readme/caso-candidatus.svg"></a>
 
-<a href="https://erickscur.com.br/projetos/maquina-1porcento.html"><img width="49%" alt="A máquina do 1%" src="docs/readme/caso-maquina.svg"></a>
+<a href="https://erickscur.com.br/projetos/maquina-1porcento"><img width="49%" alt="A máquina do 1%" src="docs/readme/caso-maquina.svg"></a>
 <a href="https://erickscur.com.br/#projetos"><img width="49%" alt="Ler todos os estudos de caso no site" src="docs/readme/caso-todos.svg"></a>
+
+Caso mais novo: [**Kaisen**](https://erickscur.com.br/projetos/kaisen), o time de agentes que roda com o meu notebook fechado. Todos os links num lugar só: [erickscur.com.br/links](https://erickscur.com.br/links).
 
 ## Hospedagem
 
-<img width="100%" alt="Hospedado na HostGator: o zip do site vai pelo cPanel e fica no ar em erickscur.com.br" src="docs/readme/hospedagem.svg">
-
-O site é estático e roda na **HostGator**, no domínio próprio [erickscur.com.br](https://erickscur.com.br). O `.htaccess` cuida de HTTPS, cache, cabeçalhos de segurança e da 404 desenhada. O passo a passo está em [Manual](#manual), em "Deploy na HostGator".
+O site é estático e roda na **Railway**, num container do Caddy, com o DNS na Cloudflare. Todo push na `main` publica. O `Caddyfile` cuida dos endereços sem `.html`, do cache, dos cabeçalhos de segurança, da 404 desenhada e do redirecionamento de `www` e do `erickscur.com`.
 
 ## Por dentro
 
 <img width="100%" alt="Sistema de design: três cores, Archivo e Martian Mono" src="docs/readme/design.svg">
 
-- **Sem build.** Dois cliques no `index.html` e o site abre completo. O JS é clássico justamente para funcionar sem servidor.
+- **Sem build.** O que está no repositório é o que vai para o ar.
 - **Cada projeto tem uma ilustração animada**, feita em HTML, CSS e SVG. Não são prints: todo o conteúdo é de exemplo.
 - **Motion com coreografia:** o nome sobe da linha de base, a galeria de projetos corre na horizontal, a carreira gira como um odômetro e o título do projeto vira o título do caso.
 - **Sem JS, tudo aparece.** Com `prefers-reduced-motion`, nada se move e tudo aparece pronto.
@@ -44,21 +40,23 @@ O site é estático e roda na **HostGator**, no domínio próprio [erickscur.com
 ```
 index.html               home
 projetos/*.html          um arquivo por estudo de caso
-404.html                 página de erro (o .htaccess aponta para ela)
+links.html               a página de links (erickscur.com.br/links), o link da bio
+404.html                 página de erro (o Caddyfile aponta para ela)
 assets/css/site.css      a folha principal, em camadas (@layer)
 assets/css/case.css      estilos dos estudos de caso
+assets/css/links.css     estilos da página de links
 assets/css/covers.css    ilustrações animadas dos projetos (junta assets/css/covers/*.css)
 assets/js/motion.js      o sistema de motion: tokens e coreografia
 assets/js/main.js        entrada de JS (tema, cabeçalho, inicia o motion)
+assets/js/links.js       botão de compartilhar da página de links
 assets/js/covers.js      animações das ilustrações (junta assets/js/covers/*.js)
 assets/vendor/           GSAP 3.15.0 (+ ScrollTrigger, SplitText, DrawSVG, Flip), Lenis 1.3.26
 assets/fonts/            Archivo e Martian Mono, variáveis, com subset
 assets/img/              foto recortada, sprite de logos e ícones, logos/ soltos, prévias (og/)
-.htaccess  sitemap.xml  robots.txt  favicon.svg  ícones  site.webmanifest
-Dockerfile  Caddyfile     servidor da Railway (o Caddyfile equivale ao .htaccess)
+sitemap.xml  robots.txt  favicon.svg  ícones  site.webmanifest
+Dockerfile  Caddyfile     o servidor
 
-scripts/  revisao/  docs/  README.md   ← ferramentas suas. Não precisam subir; se subirem,
-                                         o .htaccess bloqueia scripts/ e revisao/.
+scripts/  revisao/  docs/  README.md   ← ferramentas. Não entram na imagem.
 ```
 
 Os SVGs de `docs/readme/` são gerados pelo `scripts/gerar.py` do repositório do perfil (`ErickScur/ErickScur`), com `--portfolio docs/readme`.
@@ -68,12 +66,11 @@ Os SVGs de `docs/readme/` são gerados pelo `scripts/gerar.py` do repositório d
 <details>
 <summary><b>Ver o site localmente</b></summary>
 
-Dê dois cliques no `index.html`: o site abre completo no navegador, com fontes, animação e tema. O JS é clássico (sem `type="module"`) justamente para funcionar sem servidor.
-
-Para simular o servidor de verdade (caminhos, 404), use:
+Os endereços não têm `.html`, então use o mesmo servidor da produção:
 
 ```sh
-python3 -m http.server 8000   # na raiz desta pasta; abra http://localhost:8000
+docker build -t erickscur-site . && docker run --rm -e PORT=8080 -p 8080:8080 erickscur-site
+# abra http://localhost:8080
 ```
 
 </details>
@@ -92,62 +89,79 @@ Para atualizar: procure o nome (ex.: `DADO: seguidores-instagram`) em **todos** 
 <!-- DADOS:inicio -->
 | dado | arquivo | linha | valor atual |
 |---|---|---|---|
-| `cargo-atual` | `index.html` | 113 | Staff Engineer |
-| `cargo-atual` | `index.html` | 136 | Staff |
-| `cargo-atual` | `index.html` | 220 | Staff Engineer na Nestlé |
-| `consultores-ferramentas-mcp` | `index.html` | 289 | 120 |
-| `consultores-ferramentas-mcp` | `projetos/consultores.html` | 265 | 120 |
-| `data-atualizacao` | `404.html` | 84 | 2026-10 |
-| `data-atualizacao` | `index.html` | 908 | 2026-10 |
-| `data-atualizacao` | `projetos/candidatus.html` | 312 | 2026-10 |
-| `data-atualizacao` | `projetos/consultores.html` | 318 | 2026-10 |
-| `data-atualizacao` | `projetos/maquina-1porcento.html` | 335 | 2026-10 |
-| `data-atualizacao` | `projetos/nerso.html` | 359 | 2026-10 |
-| `data-atualizacao` | `projetos/reels-pipeline.html` | 328 | 2026-10 |
-| `email` | `index.html` | 888 | contato |
-| `formatura` | `index.html` | 814 | julho de 2027 |
-| `github-clean-node-api-commits` | `index.html` | 690 | 271 commits de Clean Architecture e TDD, 2022) e |
-| `instagram` | `index.html` | 897 | @erickscur |
-| `lancamento-dev-de-verdade` | `index.html` | 820 | 2025 |
+| `cargo-atual` | `index.html` | 113 | Tech Lead |
+| `cargo-atual` | `index.html` | 136 | Tech |
+| `cargo-atual` | `index.html` | 220 | Tech Lead na Nestlé |
+| `cargo-atual` | `links.html` | 78 | Tech Lead e criador do 1% Programador |
+| `consultores-ferramentas-mcp` | `index.html` | 289 | 127 |
+| `consultores-ferramentas-mcp` | `projetos/consultores.html` | 266 | 127 |
+| `data-atualizacao` | `404.html` | 84 | 2026-12 |
+| `data-atualizacao` | `index.html` | 958 | 2026-12 |
+| `data-atualizacao` | `projetos/candidatus.html` | 313 | 2026-12 |
+| `data-atualizacao` | `projetos/consultores.html` | 319 | 2026-12 |
+| `data-atualizacao` | `projetos/kaisen.html` | 346 | 2026-12 |
+| `data-atualizacao` | `projetos/maquina-1porcento.html` | 336 | 2026-12 |
+| `data-atualizacao` | `projetos/nerso.html` | 354 | 2026-12 |
+| `data-atualizacao` | `projetos/reels-pipeline.html` | 329 | 2026-12 |
+| `ebook-paginas` | `index.html` | 262 | 778 |
+| `ebook-paginas` | `index.html` | 888 | 778 páginas |
+| `ebook-paginas` | `links.html` | 114 | 778 páginas, do primeiro prompt aos agentes |
+| `ebook-paginas` | `projetos/maquina-1porcento.html` | 271 | 778 |
+| `email` | `index.html` | 937 | contato |
+| `formatura` | `index.html` | 863 | julho de 2027 |
+| `github-clean-node-api-commits` | `index.html` | 739 | 271 commits de Clean Architecture e TDD, 2022) e |
+| `guias-gratuitos` | `index.html` | 888 | 11. E um CRM que eu escrevi para os |
+| `guias-gratuitos` | `links.html` | 104 | 11 guias: IA, estágio, projetos e lógica |
+| `guias-gratuitos` | `projetos/maquina-1porcento.html` | 267 | 11 |
+| `instagram` | `index.html` | 946 | @erickscur |
+| `kaisen-proativas-hora` | `projetos/kaisen.html` | 297 | 1 |
+| `kaisen-resumo-email` | `projetos/kaisen.html` | 291 | 8 |
+| `kaisen-testes` | `projetos/kaisen.html` | 300 | 1.830 |
+| `kaisen-vigia-intervalo` | `projetos/kaisen.html` | 294 | 5 |
+| `lancamento-dev-de-verdade` | `index.html` | 869 | 2025 |
 | `leads` | `index.html` | 260 | 14 mil |
-| `leads` | `index.html` | 839 | 14 mil leads |
-| `leads` | `projetos/maquina-1porcento.html` | 264 | 14 |
-| `linkedin` | `index.html` | 898 | LinkedIn |
-| `nerso-custo-turno` | `projetos/nerso.html` | 308 | US$ 0,047 |
-| `nerso-latencia` | `projetos/nerso.html` | 306 | 2,0 |
-| `nerso-rotinas` | `projetos/nerso.html` | 310 | 7 |
-| `nerso-voz-commits` | `projetos/nerso.html` | 312 | 301 |
+| `leads` | `index.html` | 888 | 14 mil leads |
+| `leads` | `projetos/maquina-1porcento.html` | 265 | 14 |
+| `linkedin` | `index.html` | 947 | LinkedIn |
+| `nerso-custo-turno` | `projetos/nerso.html` | 303 | US$ 0,047 |
+| `nerso-latencia` | `projetos/nerso.html` | 301 | 2,0 |
+| `nerso-rotinas` | `projetos/nerso.html` | 305 | 4 |
+| `nerso-voz-commits` | `projetos/nerso.html` | 307 | 301 |
 | `nestle-modulos` | `index.html` | 225 | 13+ |
-| `nestle-modulos` | `index.html` | 866 | 13+ |
-| `promocao-staff` | `index.html` | 863 | jul 2026 |
+| `nestle-modulos` | `index.html` | 924 | 13+ |
+| `promocao-tech-lead` | `index.html` | 921 | nov 2026 |
 | `seguidores-instagram` | `index.html` | 114 | 106 mil |
 | `seguidores-instagram` | `index.html` | 134 | 106 mil |
 | `seguidores-instagram` | `index.html` | 257 | 106 |
-| `seguidores-instagram` | `projetos/maquina-1porcento.html` | 189 | 106 mil pessoas no |
-| `seguidores-tiktok` | `index.html` | 259 | 18,6 mil |
+| `seguidores-instagram` | `links.html` | 131 | 106 mil |
+| `seguidores-instagram` | `projetos/maquina-1porcento.html` | 190 | 106 mil pessoas no |
+| `seguidores-tiktok` | `index.html` | 259 | 18,5 mil |
+| `seguidores-tiktok` | `links.html` | 132 | 18,5 mil |
 | `tempo-mvp` | `index.html` | 287 | 2 |
-| `tiktok` | `index.html` | 900 | @umporcentoprogramador |
+| `tiktok` | `index.html` | 949 | @umporcentoprogramador |
 | `vendas-dev-de-verdade` | `index.html` | 261 | R$ 40 mil+ |
-| `vendas-dev-de-verdade` | `index.html` | 822 | Mais de R$ 40 mil em vendas, com a operação automatizada: ve |
-| `vendas-dev-de-verdade` | `projetos/maquina-1porcento.html` | 268 | R$ 40 |
-| `whatsapp` | `index.html` | 890 | (45) 99856-7207. O jeito mais rápido de falar comigo |
+| `vendas-dev-de-verdade` | `index.html` | 871 | Mais de R$ 40 mil em vendas, com a operação automatizada: ve |
+| `vendas-dev-de-verdade` | `projetos/maquina-1porcento.html` | 269 | R$ 40 |
+| `whatsapp` | `index.html` | 939 | (45) 99856-7207. O jeito mais rápido de falar comigo |
 <!-- DADOS:fim -->
 
 Fora dos marcadores:
 
 - **Linha do tempo da carreira (home):** cada passo é um `<li class="tl-item">` dentro de `#carreira`, em ordem cronológica. Para um passo novo, copie o último `<li>` e troque `data-year` (o ano do odômetro), `data-lane` (a frente), o logo, a data e o texto. Passos marcantes levam `is-key` no `<li>` e `night` no cartão. Atualize também o "em 15 passos" do título.
 - **Números do GitHub:** `python3 scripts/atualizar-github.py` mostra o que mudaria; `--gravar` grava. Usa o `gh` já logado na sua máquina. O navegador nunca chama a API.
-- **Projeto novo:** copie um arquivo de `projetos/`, troque o conteúdo, o `view-transition-name` do `<h1>` (tem que ser igual ao do título na home), o link "próximo caso" e a imagem `og:image`. Acrescente a linha na lista de projetos da home e a URL no `sitemap.xml`.
+- **Página de links (`links.html`):** link comum é um `<li data-lane="...">` com um `<a class="row">`; copie um e troque endereço, ícone (`#logo-*` ou `#i-*` do sprite), título e descrição. Os dois destaques com ilustração são os `.feat`. O bloco `.kit` leva ao media kit. Link pago leva `<span class="tag">parceria</span>` e `rel="sponsored"`. A página não carrega GSAP, para abrir rápido no celular.
+- **Imagens de prévia (`assets/img/og/`):** o cargo e as frases ficam em `scripts/gerar-og.py`. Mudou? Rode `python3 scripts/gerar-og.py`.
+- **Projeto novo:** copie um arquivo de `projetos/`, troque o conteúdo (links internos sem `.html`), o `view-transition-name` do `<h1>` (tem que ser igual ao do título na home), o link "próximo caso" e a imagem `og:image` (acrescente o projeto no `scripts/gerar-og.py`). Acrescente a linha na lista de projetos da home e a URL no `sitemap.xml`.
 
 </details>
 
 <details>
 <summary><b>Forçar atualização de CSS/JS</b></summary>
 
-O `.htaccess` manda o navegador guardar CSS e JS por um ano. Quem garante a atualização é o `?v=` no fim do endereço:
+O `Caddyfile` manda o navegador guardar CSS e JS por um ano. Quem garante a atualização é o `?v=` no fim do endereço:
 
 ```html
-<link rel="stylesheet" href="assets/css/site.css?v=2026.10.28">
+<link rel="stylesheet" href="assets/css/site.css?v=2026.12.21">
 ```
 
 Mudou CSS ou JS? Troque a data do `?v=` pela data do dia em **todas** as páginas `.html` (busca e substitui). HTML não fica em cache, então a troca chega na hora. As bibliotecas em `vendor/` e as fontes têm a versão no nome do arquivo: uma versão nova é um arquivo novo.
@@ -155,48 +169,11 @@ Mudou CSS ou JS? Troque a data do `?v=` pela data do dia em **todas** as página
 </details>
 
 <details>
-<summary><b>Deploy na HostGator (cPanel)</b></summary>
+<summary><b>Deploy</b></summary>
 
-O domínio `erickscur.com.br` aponta para a HostGator. Publicar aqui é manual: um `git push` não muda o site no ar.
+A Railway lê o `Dockerfile`, que copia só os arquivos do site para uma imagem do Caddy. Todo push na `main` gera um deploy.
 
-1. Gere o zip só com o que é site. No Terminal, dentro desta pasta:
-   ```sh
-   zip -r site.zip index.html 404.html projetos assets .htaccess robots.txt sitemap.xml site.webmanifest favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png -x '*.DS_Store'
-   ```
-   Pelo Finder também funciona: selecione esses arquivos e pastas e use "Comprimir". O `.htaccess` é oculto: `Cmd+Shift+.` mostra.
-2. No cPanel, abra o **Gerenciador de Arquivos** e entre em `public_html`.
-3. Na primeira vez, apague o `index.html` padrão da HostGator, se existir.
-4. **Carregar** → envie o `site.zip`.
-5. Clique com o botão direito no zip → **Extrair** → destino `/public_html`. Confirme a substituição.
-6. Apague o `site.zip` do servidor.
-7. Em "Configurações" do Gerenciador, ative "Mostrar arquivos ocultos" e confira se o `.htaccess` está em `public_html`.
-8. Em **SSL/TLS Status**, confira o certificado de `erickscur.com.br` e `www`. O `.htaccess` força HTTPS e manda o `www` para o domínio sem `www`.
-9. Teste no celular, em 4G e fora do Wi-Fi:
-   - `https://erickscur.com.br` abre, e `http://` e `www.` redirecionam;
-   - um estudo de caso abre a partir da home;
-   - `/qualquer-coisa` mostra a 404 desenhada;
-   - o tema escuro do sistema é respeitado;
-   - o link colado no WhatsApp mostra a prévia.
-
-</details>
-
-<details>
-<summary><b>Deploy na Railway (alternativa)</b></summary>
-
-A Railway lê o `Dockerfile`, que copia só os arquivos do site para uma imagem do Caddy; o `Caddyfile` faz o papel do `.htaccess` (404 desenhada, cache, cabeçalhos de segurança, `www` → sem `www`, bloqueio de `scripts/`, `revisao/` e arquivos ocultos). Com o serviço ligado ao repositório, todo push na `main` gera um deploy lá.
-
-```sh
-git add -A && git commit -m "o que mudou" && git push
-```
-
-Para testar o container antes:
-
-```sh
-docker build -t erickscur-site . && docker run --rm -e PORT=8080 -p 8080:8080 erickscur-site
-# abra http://localhost:8080
-```
-
-Mudou de arquivo raiz (um ícone novo, por exemplo)? Acrescente na linha `COPY` do `Dockerfile`.
+Arquivo novo na raiz (um ícone, uma página)? Acrescente na linha `COPY` do `Dockerfile`. Página nova na raiz também entra na expressão `@comhtml` do `Caddyfile`, que redireciona o endereço antigo com `.html`.
 
 </details>
 

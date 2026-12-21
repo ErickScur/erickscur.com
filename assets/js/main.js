@@ -7,7 +7,7 @@
 
   /* ---------------------------------------------------------------- tema */
   var LABEL = { light: 'claro', dark: 'escuro' };
-  var toggle = document.querySelector('.theme-toggle');
+  var toggle = document.querySelector('.theme-toggle:not(.lk-share)');
   var current = function () {
     return root.dataset.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   };

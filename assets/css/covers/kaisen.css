@@ -1,0 +1,149 @@
+/* Cover — Kaisen (lane: engenharia)
+   Um servidor de chat em cima, com um canal por agente. Embaixo, os contêineres
+   onde os agentes moram, com uma parede entre eles. Cada um entrega no seu canal.
+   Estado sem JS = estado final (o resumo de e-mail entregue). 1cqi = 1% da largura. */
+
+.cover--kaisen {
+  --kz-fs-xs: max(6.5px, 1.5cqi);
+  --kz-fs-s: max(7px, 1.75cqi);
+  --kz-fs-m: max(8px, 2.05cqi);
+  --kz-line: rgb(255 255 255 / 0.08);
+  --kz-line-2: rgb(255 255 255 / 0.16);
+  --kz-r: min(var(--radius-m), 2.2cqi);
+  --kz-r-s: min(var(--radius-s), 1.1cqi);
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-m);
+  background: var(--night);
+  color: var(--on-night);
+  font-family: var(--font-sans);
+  font-stretch: 100%;
+  line-height: 1.25;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+.cover--kaisen * { box-sizing: border-box; margin: 0; }
+.cover--kaisen svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cover--kaisen .kz-stage { position: absolute; inset: 0; }
+
+/* chão do pátio */
+.cover--kaisen .kz-stage::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5.4cqi;
+  border-top: 1px solid var(--kz-line-2);
+  background: var(--night-2);
+}
+
+/* --------------------------------------------------------------- servidor */
+.cover--kaisen .kz-win {
+  position: absolute; left: 7cqi; top: 4.5cqi; width: 86cqi; height: 37cqi;
+  display: grid; grid-template-columns: 24cqi minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--kz-r);
+  background: var(--night-2);
+  box-shadow: var(--shadow-screen), 0 0 0 1px var(--kz-line);
+}
+.cover--kaisen .kz-side { padding: 2cqi 1.3cqi; background: rgb(0 0 0 / 0.26); border-right: 1px solid var(--kz-line); display: flex; flex-direction: column; gap: 0.5cqi; }
+.cover--kaisen .kz-server { display: flex; align-items: center; gap: 1cqi; padding: 0 1cqi 1.7cqi; margin-bottom: 0.9cqi; border-bottom: 1px solid var(--kz-line); font-size: var(--kz-fs-s); font-weight: 650; font-stretch: 106%; white-space: nowrap; }
+.cover--kaisen .kz-server i { width: 1.1cqi; height: 1.1cqi; border-radius: 50%; background: var(--lane); }
+.cover--kaisen .kz-ch {
+  position: relative; display: flex; align-items: center; gap: 0.9cqi;
+  padding: 1.05cqi 1.1cqi; border-radius: var(--kz-r-s);
+  font-size: var(--kz-fs-s); line-height: 1.2; color: var(--on-night-2); white-space: nowrap;
+}
+.cover--kaisen .kz-ch b { font-weight: 400; font-family: var(--font-mono); color: var(--on-night-3); }
+.cover--kaisen .kz-ch > * { position: relative; }
+.cover--kaisen .kz-ch .kz-on { position: absolute; inset: 0; border-radius: inherit; background: var(--night-3); box-shadow: inset 0.35cqi 0 0 var(--lane); opacity: 0; }
+.cover--kaisen .kz-ch.is-on .kz-on { opacity: 1; }
+.cover--kaisen .kz-ch.is-on { color: var(--on-night); }
+.cover--kaisen .kz-new { margin-left: auto; min-width: 2.2cqi; padding: 0.3cqi 0.6cqi; border-radius: 99px; background: var(--lane); color: var(--night); font: 600 var(--kz-fs-xs)/1.1 var(--font-mono); text-align: center; opacity: 0; }
+.cover--kaisen .kz-sys { margin-top: auto; color: var(--on-night-3); }
+.cover--kaisen .kz-sys em { margin-left: auto; font: 400 var(--kz-fs-xs)/1 var(--font-mono); font-stretch: 87.5%; }
+
+.cover--kaisen .kz-pane { position: relative; min-width: 0; }
+.cover--kaisen .kz-post { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 2cqi 2.4cqi; opacity: 0; }
+.cover--kaisen .kz-post.is-on { opacity: 1; }
+.cover--kaisen .kz-by { display: flex; align-items: center; gap: 1.3cqi; font-size: var(--kz-fs-s); }
+.cover--kaisen .kz-ava { flex: none; display: grid; place-items: center; width: 4.2cqi; height: 4.2cqi; border-radius: 1.2cqi; background: var(--lane); color: var(--night); }
+.cover--kaisen .kz-ava svg { width: 2.6cqi; height: 2.6cqi; }
+.cover--kaisen .kz-by b { font-weight: 650; font-stretch: 105%; white-space: nowrap; }
+.cover--kaisen .kz-by time { margin-left: auto; font: 400 var(--kz-fs-xs)/1 var(--font-mono); font-stretch: 87.5%; color: var(--on-night-3); }
+.cover--kaisen .kz-h { margin-top: 1.5cqi; font-size: max(10px, 3.1cqi); font-weight: 740; font-stretch: 116%; letter-spacing: -0.03em; line-height: 1.05; }
+.cover--kaisen .kz-rows { margin-top: 1.6cqi; display: grid; }
+.cover--kaisen .kz-row { display: flex; align-items: center; gap: 1.2cqi; padding: 1.15cqi 0; border-top: 1px solid var(--kz-line); font-size: var(--kz-fs-m); white-space: nowrap; }
+.cover--kaisen .kz-row span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cover--kaisen .kz-tag { margin-left: auto; flex: none; padding: 0.45cqi 1cqi; border-radius: 99px; font: 400 var(--kz-fs-xs)/1.2 var(--font-mono); font-stretch: 87.5%; color: var(--on-night-2); box-shadow: inset 0 0 0 1px var(--kz-line-2); }
+.cover--kaisen .kz-tag.is-hot { color: var(--lane); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--lane) 45%, transparent); background: color-mix(in oklab, var(--lane) 13%, transparent); }
+.cover--kaisen .kz-foot { margin-top: auto; font: 400 var(--kz-fs-xs)/1.2 var(--font-mono); font-stretch: 87.5%; color: var(--on-night-3); white-space: nowrap; }
+
+/* ------------------------------------------------------------------ cabos */
+.cover--kaisen .kz-wire { position: absolute; top: 41.5cqi; height: 7.8cqi; width: 0; border-left: max(1px, 0.25cqi) dashed var(--kz-line-2); }
+.cover--kaisen .kz-wire i { position: absolute; left: 0; top: 0; bottom: 0; width: max(1.5px, 0.4cqi); margin-left: calc(max(1.5px, 0.4cqi) / -2 - max(1px, 0.25cqi) / 2); background: var(--lane); transform-origin: 50% 100%; transform: scaleY(0); }
+.cover--kaisen .kz-wire.is-on i { transform: none; }
+.cover--kaisen .kz-pkt { position: absolute; left: -1.1cqi; bottom: 0; width: 2.1cqi; height: 2.1cqi; border-radius: 0.6cqi; background: var(--on-night); opacity: 0; }
+.cover--kaisen .kz-w1 { left: 19.5cqi; } .cover--kaisen .kz-w2 { left: 50cqi; } .cover--kaisen .kz-w3 { left: 80.5cqi; }
+
+/* ------------------------------------------------------------ contêineres */
+.cover--kaisen .kz-box {
+  --rib: rgb(0 0 0 / 0.3);
+  position: absolute; top: 49.3cqi; width: 25cqi; height: 20.3cqi; z-index: 1;
+  border-radius: 0.8cqi;
+  background: var(--night-3);
+  box-shadow: 0 0 0 1px var(--kz-line-2);
+  color: var(--on-night);
+}
+.cover--kaisen .kz-b1 { left: 7cqi; } .cover--kaisen .kz-b2 { left: 37.5cqi; } .cover--kaisen .kz-b3 { left: 68cqi; }
+.cover--kaisen .kz-lit { position: absolute; inset: 0; border-radius: inherit; background: var(--lane); opacity: 0; }
+.cover--kaisen .kz-box.is-on .kz-lit { opacity: 1; }
+/* chapa ondulada + trilhos */
+.cover--kaisen .kz-ribs {
+  position: absolute; inset: 1.5cqi 1.6cqi;
+  background: repeating-linear-gradient(90deg, var(--rib) 0 0.45cqi, transparent 0.45cqi 1.55cqi);
+  border-block: 0.35cqi solid var(--rib);
+}
+.cover--kaisen .kz-plate {
+  position: absolute; left: 2.7cqi; right: 2.7cqi; top: 3.4cqi; bottom: 3.4cqi;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 1.5cqi 1.6cqi; border-radius: 0.6cqi;
+  background: var(--night); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+.cover--kaisen .kz-name { display: flex; align-items: center; gap: 1cqi; font-size: max(8px, 2.25cqi); font-weight: 700; font-stretch: 110%; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+.cover--kaisen .kz-name svg { flex: none; width: 2.9cqi; height: 2.9cqi; color: var(--lane); }
+.cover--kaisen .kz-led { margin-left: auto; flex: none; width: 1cqi; height: 1cqi; border-radius: 50%; background: var(--lane); }
+.cover--kaisen .kz-see { font: 400 var(--kz-fs-xs)/1.4 var(--font-mono); font-stretch: 87.5%; color: var(--on-night-2); white-space: nowrap; }
+.cover--kaisen .kz-see span { display: block; color: var(--on-night-3); }
+
+/* parede entre eles */
+.cover--kaisen .kz-wall { position: absolute; top: 47.6cqi; bottom: 5.4cqi; width: 0; border-left: max(1px, 0.25cqi) dashed var(--on-night-3); }
+.cover--kaisen .kz-wa { left: 34.75cqi; } .cover--kaisen .kz-wb { left: 65.25cqi; }
+.cover--kaisen .kz-lock { position: absolute; left: 0; top: 50%; z-index: 2; display: grid; place-items: center; width: 4cqi; height: 4cqi; margin: -2cqi 0 0 -2.1cqi; border-radius: 50%; background: var(--night); color: var(--on-night-2); box-shadow: 0 0 0 1px var(--on-night-3); }
+.cover--kaisen .kz-lock svg { width: 2.3cqi; height: 2.3cqi; }
+.cover--kaisen .kz-hit { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0.45cqi var(--lane); opacity: 0; }
+.cover--kaisen .kz-ground { position: absolute; z-index: 1; left: 7cqi; right: 7cqi; bottom: 0; height: 5.4cqi; display: flex; align-items: center; justify-content: space-between; font: 400 var(--kz-fs-xs)/1 var(--font-mono); font-stretch: 87.5%; color: var(--on-night-3); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover--kaisen .kz-led { animation: kz-led 2.4s var(--ease-commit) infinite alternate; }
+  .cover--kaisen .kz-b2 .kz-led { animation-delay: -0.8s; }
+  .cover--kaisen .kz-b3 .kz-led { animation-delay: -1.6s; }
+  @keyframes kz-led { from { opacity: 1; } to { opacity: 0.35; } }
+}
+@container (max-width: 440px) {
+  .cover--kaisen .kz-win { left: 4cqi; width: 92cqi; grid-template-columns: 26cqi minmax(0, 1fr); }
+  .cover--kaisen .kz-box { width: 28.6cqi; }
+  .cover--kaisen .kz-b1 { left: 4cqi; } .cover--kaisen .kz-b2 { left: 35.7cqi; } .cover--kaisen .kz-b3 { left: 67.4cqi; }
+  .cover--kaisen .kz-w1 { left: 18.3cqi; } .cover--kaisen .kz-w3 { left: 81.7cqi; }
+  .cover--kaisen .kz-wa { left: 34.15cqi; } .cover--kaisen .kz-wb { left: 65.85cqi; }
+  .cover--kaisen .kz-plate { left: 2cqi; right: 2cqi; padding: 1.4cqi; }
+  .cover--kaisen .kz-ground { left: 4cqi; right: 4cqi; }
+  .cover--kaisen :is(.kz-led, .kz-sys em, .kz-foot, .kz-see span) { display: none; }
+  .cover--kaisen .kz-side { padding-inline: 1cqi; }
+}
+@container (max-width: 340px) {
+  .cover--kaisen .kz-see { display: none; }
+  .cover--kaisen .kz-plate { justify-content: center; }
+}

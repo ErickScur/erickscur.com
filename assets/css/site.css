@@ -183,6 +183,8 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
+  /* No body o clip vai para a viewport e a página ainda rola para o lado; no main ele segura os cartões que entram de fora. */
+  main { overflow-x: clip; }
   ::selection { background: var(--selection); }
   h1, h2, h3, h4 { font-weight: 650; font-stretch: 112%; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
   p { text-wrap: pretty; }
