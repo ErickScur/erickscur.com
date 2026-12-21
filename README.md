@@ -15,7 +15,9 @@ Cada projeto do site tem uma ilustração animada e um estudo de caso: o problem
 <a href="https://erickscur.com.br/projetos/maquina-1porcento"><img width="49%" alt="A máquina do 1%" src="docs/readme/caso-maquina.svg"></a>
 <a href="https://erickscur.com.br/#projetos"><img width="49%" alt="Ler todos os estudos de caso no site" src="docs/readme/caso-todos.svg"></a>
 
-Caso mais novo: [**Kaisen**](https://erickscur.com.br/projetos/kaisen), o time de agentes que roda com o meu notebook fechado. Todos os links num lugar só: [erickscur.com.br/links](https://erickscur.com.br/links).
+Projeto para abrir agora: [**Programador 2027**](https://programador2027.com.br), o mapa gratuito para virar programador ([estudo de caso](https://erickscur.com.br/projetos/programador-2027)).
+
+Outro caso novo: [**Kaisen**](https://erickscur.com.br/projetos/kaisen), o time de agentes que roda com o meu notebook fechado. Todos os links num lugar só: [erickscur.com.br/links](https://erickscur.com.br/links).
 
 ## Hospedagem
 
@@ -93,56 +95,67 @@ Para atualizar: procure o nome (ex.: `DADO: seguidores-instagram`) em **todos** 
 | `cargo-atual` | `index.html` | 136 | Tech |
 | `cargo-atual` | `index.html` | 220 | Tech Lead na Nestlé |
 | `cargo-atual` | `links.html` | 78 | Tech Lead e criador do 1% Programador |
-| `consultores-ferramentas-mcp` | `index.html` | 289 | 127 |
+| `consultores-ferramentas-mcp` | `index.html` | 290 | 127 |
 | `consultores-ferramentas-mcp` | `projetos/consultores.html` | 266 | 127 |
 | `data-atualizacao` | `404.html` | 84 | 2026-12 |
-| `data-atualizacao` | `index.html` | 958 | 2026-12 |
+| `data-atualizacao` | `index.html` | 981 | 2026-12 |
 | `data-atualizacao` | `projetos/candidatus.html` | 313 | 2026-12 |
 | `data-atualizacao` | `projetos/consultores.html` | 319 | 2026-12 |
 | `data-atualizacao` | `projetos/kaisen.html` | 346 | 2026-12 |
 | `data-atualizacao` | `projetos/maquina-1porcento.html` | 336 | 2026-12 |
 | `data-atualizacao` | `projetos/nerso.html` | 354 | 2026-12 |
+| `data-atualizacao` | `projetos/programador-2027.html` | 300 | 2026-12 |
 | `data-atualizacao` | `projetos/reels-pipeline.html` | 329 | 2026-12 |
 | `ebook-paginas` | `index.html` | 262 | 778 |
-| `ebook-paginas` | `index.html` | 888 | 778 páginas |
-| `ebook-paginas` | `links.html` | 114 | 778 páginas, do primeiro prompt aos agentes |
+| `ebook-paginas` | `index.html` | 911 | 778 páginas |
+| `ebook-paginas` | `links.html` | 124 | 778 páginas, do primeiro prompt aos agentes |
 | `ebook-paginas` | `projetos/maquina-1porcento.html` | 271 | 778 |
-| `email` | `index.html` | 937 | contato |
-| `formatura` | `index.html` | 863 | julho de 2027 |
-| `github-clean-node-api-commits` | `index.html` | 739 | 271 commits de Clean Architecture e TDD, 2022) e |
-| `guias-gratuitos` | `index.html` | 888 | 11. E um CRM que eu escrevi para os |
-| `guias-gratuitos` | `links.html` | 104 | 11 guias: IA, estágio, projetos e lógica |
+| `email` | `index.html` | 960 | contato |
+| `formatura` | `index.html` | 886 | julho de 2027 |
+| `github-clean-node-api-commits` | `index.html` | 762 | 271 commits de Clean Architecture e TDD, 2022) e |
+| `guias-gratuitos` | `index.html` | 911 | 11. E um CRM que eu escrevi para os |
+| `guias-gratuitos` | `links.html` | 114 | 11 guias: IA, estágio, projetos e lógica |
 | `guias-gratuitos` | `projetos/maquina-1porcento.html` | 267 | 11 |
-| `instagram` | `index.html` | 946 | @erickscur |
+| `instagram` | `index.html` | 969 | @erickscur |
 | `kaisen-proativas-hora` | `projetos/kaisen.html` | 297 | 1 |
 | `kaisen-resumo-email` | `projetos/kaisen.html` | 291 | 8 |
 | `kaisen-testes` | `projetos/kaisen.html` | 300 | 1.830 |
 | `kaisen-vigia-intervalo` | `projetos/kaisen.html` | 294 | 5 |
-| `lancamento-dev-de-verdade` | `index.html` | 869 | 2025 |
+| `lancamento-dev-de-verdade` | `index.html` | 892 | 2025 |
 | `leads` | `index.html` | 260 | 14 mil |
-| `leads` | `index.html` | 888 | 14 mil leads |
+| `leads` | `index.html` | 911 | 14 mil leads |
 | `leads` | `projetos/maquina-1porcento.html` | 265 | 14 |
-| `linkedin` | `index.html` | 947 | LinkedIn |
+| `linkedin` | `index.html` | 970 | LinkedIn |
 | `nerso-custo-turno` | `projetos/nerso.html` | 303 | US$ 0,047 |
 | `nerso-latencia` | `projetos/nerso.html` | 301 | 2,0 |
 | `nerso-rotinas` | `projetos/nerso.html` | 305 | 4 |
 | `nerso-voz-commits` | `projetos/nerso.html` | 307 | 301 |
 | `nestle-modulos` | `index.html` | 225 | 13+ |
-| `nestle-modulos` | `index.html` | 924 | 13+ |
-| `promocao-tech-lead` | `index.html` | 921 | nov 2026 |
+| `nestle-modulos` | `index.html` | 947 | 13+ |
+| `p27-areas` | `projetos/programador-2027.html` | 207 | 12 |
+| `p27-commits` | `projetos/programador-2027.html` | 244 | 159 |
+| `p27-cursos` | `projetos/programador-2027.html` | 203 | 5 |
+| `p27-descartados` | `projetos/programador-2027.html` | 240 | 316 |
+| `p27-fatos` | `projetos/programador-2027.html` | 238 | 3.451 |
+| `p27-glossario` | `projetos/programador-2027.html` | 209 | 124 |
+| `p27-guias` | `projetos/programador-2027.html` | 201 | 154 |
+| `p27-jogos` | `projetos/programador-2027.html` | 205 | 4 |
+| `p27-paginas` | `projetos/programador-2027.html` | 242 | 391 |
+| `p27-roadmaps` | `projetos/programador-2027.html` | 199 | 23 |
+| `promocao-tech-lead` | `index.html` | 944 | nov 2026 |
 | `seguidores-instagram` | `index.html` | 114 | 106 mil |
 | `seguidores-instagram` | `index.html` | 134 | 106 mil |
 | `seguidores-instagram` | `index.html` | 257 | 106 |
-| `seguidores-instagram` | `links.html` | 131 | 106 mil |
+| `seguidores-instagram` | `links.html` | 141 | 106 mil |
 | `seguidores-instagram` | `projetos/maquina-1porcento.html` | 190 | 106 mil pessoas no |
 | `seguidores-tiktok` | `index.html` | 259 | 18,5 mil |
-| `seguidores-tiktok` | `links.html` | 132 | 18,5 mil |
-| `tempo-mvp` | `index.html` | 287 | 2 |
-| `tiktok` | `index.html` | 949 | @umporcentoprogramador |
+| `seguidores-tiktok` | `links.html` | 142 | 18,5 mil |
+| `tempo-mvp` | `index.html` | 288 | 2 |
+| `tiktok` | `index.html` | 972 | @umporcentoprogramador |
 | `vendas-dev-de-verdade` | `index.html` | 261 | R$ 40 mil+ |
-| `vendas-dev-de-verdade` | `index.html` | 871 | Mais de R$ 40 mil em vendas, com a operação automatizada: ve |
+| `vendas-dev-de-verdade` | `index.html` | 894 | Mais de R$ 40 mil em vendas, com a operação automatizada: ve |
 | `vendas-dev-de-verdade` | `projetos/maquina-1porcento.html` | 269 | R$ 40 |
-| `whatsapp` | `index.html` | 939 | (45) 99856-7207. O jeito mais rápido de falar comigo |
+| `whatsapp` | `index.html` | 962 | (45) 99856-7207. O jeito mais rápido de falar comigo |
 <!-- DADOS:fim -->
 
 Fora dos marcadores:

@@ -20,6 +20,7 @@ CARGO = "Tech Lead"
 # slug: (fundo, título, texto, cor do título, rótulo, nome em linhas, frase)
 CASOS = {
     "nerso": ("#FF5A36", "#121110", "#121110", "engenharia + conteúdo", "Nerso", "Um assistente com IA que lembra com nível de confiança e pede permissão antes de escrever."),
+    "programador-2027": ("#5FE08D", "#0D1218", "#0D1218", "conteúdo + engenharia · programador2027.com.br", "Programador<br>2027", "O mapa gratuito para virar programador, com fonte e data em cada página."),
     "kaisen": ("#FF5A36", "#121110", "#121110", "engenharia", "Kaisen", "Um time de agentes de IA que trabalha com o meu notebook fechado."),
     "reels-pipeline": ("#FFC21A", "#121110", "#121110", "conteúdo + engenharia", "Reels<br>Pipeline", "O roteiro vira o vídeo editado. Edição virou montagem."),
     "maquina-1porcento": ("#FFC21A", "#121110", "#121110", "conteúdo + engenharia", "A máquina<br>do 1%", "Do Reel à nota fiscal sem ninguém abrir planilha."),
@@ -42,7 +43,7 @@ def caso(slug):
     fundo, titulo, texto, rotulo, nome, frase = CASOS[slug]
     return BASE + f"""<body style="background:{fundo};color:{texto};padding:58px 64px 56px;display:flex;flex-direction:column">
 <div class="m" style="display:flex;justify-content:space-between;font-size:20px;opacity:.85"><b style="font-weight:500">estudo de caso · {rotulo}</b><span>erickscur.com.br</span></div>
-<h1 style="margin-top:auto;font-size:{128 if '<br>' in nome else 140}px;color:{titulo};margin-left:-6px">{nome}</h1>
+<h1 style="margin-top:auto;font-size:{128 if '<br>' in nome else 140}px;color:{titulo};margin-left:-6px;line-height:{1 if slug == 'programador-2027' else .86}">{nome}</h1>
 <p style="margin-top:34px;font-weight:620;font-stretch:112%;font-size:31px;line-height:1.17;letter-spacing:-.015em;max-width:20.5em;text-wrap:balance">{frase}</p>
 <div style="margin-top:36px;display:flex;gap:16px;align-items:center;font-size:20px;line-height:1.3">
 <span style="width:64px;height:64px;border-radius:50%;background:#FF5A36;box-shadow:0 0 0 2px {texto};overflow:hidden"><img src="assets/img/erick-scur-recorte.webp" style="width:100%;height:100%;object-fit:cover;object-position:50% 4%;transform:scale(1.5);transform-origin:50% 12%"></span>

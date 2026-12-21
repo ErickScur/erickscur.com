@@ -24,13 +24,17 @@
   /* ------------------------------------- vidas de marca (clientes/produtos) */
   [data-lane="j360"] { --lane: #C9A24B; --lane-ink: #87682B; --on-lane: #0A0908; --lane-bright: #DDBE6E; }
   [data-lane="cand"] { --lane: #0F4C5C; --lane-ink: #0F4C5C; --on-lane: #FAFAF9; --lane-bright: #5EC2D6; }
+  [data-lane="p27"] { --lane: #5FE08D; --lane-ink: #1B6B3B; --on-lane: #0D1218; --lane-bright: #5FE08D; }
   :root[data-theme="dark"] [data-lane="j360"] { --lane-ink: #DDBE6E; }
   :root[data-theme="dark"] [data-lane="cand"] { --lane-ink: #5EC2D6; }
+  :root[data-theme="dark"] [data-lane="p27"] { --lane-ink: #5FE08D; }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) [data-lane="j360"] { --lane-ink: #DDBE6E; }
     :root:not([data-theme="light"]) [data-lane="cand"] { --lane-ink: #5EC2D6; }
+    :root:not([data-theme="light"]) [data-lane="p27"] { --lane-ink: #5FE08D; }
   }
   .night [data-lane="cand"], [data-lane="cand"] .night { --lane-ink: #5EC2D6; }
+  .night [data-lane="p27"], [data-lane="p27"] .night { --lane-ink: #5FE08D; }
 
   /* identidade das páginas Juntos360 e Candidatus: papel, noite e fonte de título */
   .case--j360 {
@@ -71,6 +75,7 @@
     --rule: rgb(255 255 255 / 0.28); --rule-strong: rgb(255 255 255 / 0.5); --paper-2: rgb(255 255 255 / 0.1); }
   .cz-onlane .kicker .bar { background: currentColor; }
   .cz-onlane[data-lane="j360"] { --ink: #0A0908; --ink-2: #241F14; --ink-3: #33291A; --rule: rgb(10 9 8 / 0.22); --rule-strong: rgb(10 9 8 / 0.45); --paper-2: rgb(10 9 8 / 0.08); }
+  .cz-onlane[data-lane="p27"] { --ink: #0D1218; --ink-2: #14231A; --ink-3: #1A3022; }
   .cz-onlane[data-lane="cand"] { --ink: #FAFAF9; --ink-2: #E9F2F4; --ink-3: #D6E6EA;
     --rule: rgb(250 250 249 / 0.26); --rule-strong: rgb(250 250 249 / 0.5); --paper-2: rgb(250 250 249 / 0.1); }
   .cz-onlane { --ink-lane: var(--ink); }
@@ -82,6 +87,7 @@
   .cz[data-lane="sh"] { --ink-lane: #2A45CC; }
   .cz[data-lane="j360"] { --ink-lane: #87682B; }
   .cz[data-lane="cand"] { --ink-lane: #0F4C5C; }
+  .cz[data-lane="p27"] { --ink-lane: #1B6B3B; }
   :root[data-theme="dark"] .cz { --ink-lane: var(--lane-ink); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cz { --ink-lane: var(--lane-ink); } }
 
@@ -191,6 +197,9 @@
   .cz-hero--dark .cz-cta { --b-bg: var(--lane); --b-fg: var(--on-lane); }
   .cz-hero--dark .cz-cta::before { background: #FAF8F3; }
   .cz-hero--dark .cz-cta:hover { color: #0A0908; }
+  .cz-hero[data-lane="p27"] .cz-cta { --b-bg: #0D1218; --b-fg: #F2EEE6; }
+  .cz-hero[data-lane="p27"] .cz-cta::before { background: #F2EEE6; }
+  .cz-hero[data-lane="p27"] .cz-cta:hover { color: #0D1218; }
   .cz-hero[data-lane="cand"] .cz-cta { --b-bg: #FAFAF9; --b-fg: #0F4C5C; }
   .cz-hero[data-lane="cand"] .cz-cta::before { background: #0A0A0A; }
   .cz-hero[data-lane="cand"] .cz-cta:hover { color: #FAFAF9; }

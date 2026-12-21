@@ -749,8 +749,10 @@
   /* ---- marcas próprias dos produtos (identidade de cada um) ---- */
   [data-brand="juntos360"] { --lane: #C9A24B; --lane-bright: #DDBE6E; --lane-ink: #87682B; --on-lane: #1A1408; }
   [data-brand="candidatus"] { --lane: #5EC2D6; --lane-bright: #5EC2D6; --lane-ink: #0F4C5C; --on-lane: #0A0A0A; }
+  [data-brand="p27"] { --lane: #5FE08D; --lane-bright: #5FE08D; --lane-ink: #1B6B3B; --on-lane: #0D1218; }
   .proj[data-brand="juntos360"] { background: color-mix(in oklab, #C9A24B 10%, #0A0908); }
   .proj[data-brand="candidatus"] { background: color-mix(in oklab, #0F4C5C 45%, #0A0A0A); }
+  .proj[data-brand="p27"] { background: color-mix(in oklab, #5FE08D 13%, #0D1218); }
 
   /* links dentro de texto em blocos de cor */
   .life-main p a { color: inherit; text-decoration-color: currentColor; text-decoration-thickness: 1.5px; font-weight: 600; }

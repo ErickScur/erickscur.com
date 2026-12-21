@@ -79,6 +79,20 @@
   .book b { margin-top: auto; font-weight: 780; font-stretch: 118%; font-size: 0.95rem; line-height: 1; letter-spacing: -0.03em; }
   .book small { margin-top: 0.45rem; font-family: var(--font-mono); font-stretch: 87.5%; font-size: 0.5625rem; color: var(--on-night-2); }
 
+  /* Programador 2027: destaque largo com a cara do site */
+  .feat--p27 { --lane: #0D1218; --on-lane: #E8ECF0; box-shadow: inset 0 0 0 1px #2A333D; }
+  .feat--p27::after { opacity: 0.55; background-image: linear-gradient(#1D252E 1px, transparent 1px), linear-gradient(90deg, #1D252E 1px, transparent 1px); background-size: 24px 24px; }
+  .feat--p27 .d { color: #A3AEBA; }
+  .feat--p27 .feat-go { color: #5FE08D; }
+  .term {
+    position: absolute; left: 0.9rem; top: 2rem; width: 13.5rem; padding: 0 0.8rem 0.9rem; background: #0D1218; border: 1px solid #2A333D; border-radius: 0.5rem;
+    box-shadow: 0.35rem 0.35rem 0 #5FE08D; font-family: var(--font-mono); font-stretch: 87.5%; font-size: 0.75rem; color: #E8ECF0; transition: transform var(--dur-base) var(--ease-publish);
+  }
+  .term-bar { display: flex; gap: 0.3rem; margin: 0 -0.8rem 0.6rem; padding: 0.55rem 0.8rem; border-bottom: 1px solid #2A333D; }
+  .term-bar i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #2A333D; } .term-bar i:first-child { background: #5FE08D; }
+  .term b { display: block; font-weight: 400; line-height: 2; white-space: nowrap; } .term b::before { content: "$ "; color: #5FE08D; }
+  .term em { display: inline-block; width: 0.45rem; height: 0.85rem; margin-left: 0.3rem; vertical-align: -0.12rem; background: #5FE08D; }
+
   /* linhas */
   .lk-list { display: grid; gap: 0.75rem; }
   .lk-feature + .lk-list { margin-top: 0.75rem; }
@@ -91,6 +105,8 @@
   /* a cor da frente sobe por trás, como nos botões do site */
   .row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lane); transform: translateY(101%); transition: transform var(--dur-base) var(--ease-publish); }
   .row .badge { width: 3rem; height: 3rem; border-radius: 0.8rem; display: grid; place-items: center; background: var(--lane); color: var(--on-lane); transition: background var(--dur-quick), color var(--dur-quick); }
+  .row .badge--img, .row:hover .badge--img { background: #151515; overflow: hidden; }
+  .badge--img img { width: 100%; height: 100%; object-fit: cover; }
   .row .badge .ico { width: 1.45rem; height: 1.45rem; }
   .row-txt { min-width: 0; }
   .row .t { display: block; font-weight: 680; font-stretch: 112%; font-size: var(--step-0); line-height: 1.12; letter-spacing: -0.015em; }
@@ -129,6 +145,7 @@
     .feat:hover .feat-go .ico { transform: translate(3px, -3px); }
     .feat:hover .s1 { transform: translate(-0.5rem, 0) rotate(-10deg); }
     .feat:hover .s3 { transform: translate(2.1rem, -1.2rem) rotate(18deg); }
+    .feat:hover .term { transform: translate(-0.2rem, -0.2rem); }
     .feat:hover .book { transform: translateY(-0.4rem) rotate(1deg); }
   }
 
@@ -143,6 +160,11 @@
     .lk-feature { grid-template-columns: 1fr 1fr; }
     .feat { grid-template-columns: 1fr; grid-template-rows: 11.5rem 1fr; min-height: 23rem; }
     .feat-txt { order: 0; padding: 1.35rem; position: relative; background: var(--lane); }
+    .feat--p27 { grid-column: 1 / -1; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr; min-height: 15rem; }
+    .feat--p27 .feat-txt { order: -1; background: none; }
+    .feat--p27 .t { font-size: 2.5rem; }
+    .feat--p27 .d { font-size: var(--step-0); max-width: 30ch; }
+    .term { left: 0.5rem; top: 2.4rem; width: 17rem; font-size: 0.9375rem; }
     .sheet { left: 50%; margin-left: -4.6rem; top: 2.2rem; height: 12rem; }
     .book { left: 50%; margin-left: -3.5rem; top: 1.35rem; }
     .kit { padding: 2rem; }
