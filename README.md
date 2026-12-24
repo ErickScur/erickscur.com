@@ -21,7 +21,7 @@ Outro caso novo: [**Kaisen**](https://erickscur.com.br/projetos/kaisen), o time 
 
 ## Hospedagem
 
-O site é estático e roda na **Railway**, num container do Caddy, com o DNS na Cloudflare. Todo push na `main` publica. O `Caddyfile` cuida dos endereços sem `.html`, do cache, dos cabeçalhos de segurança, da 404 desenhada e do redirecionamento de `www` e do `erickscur.com`.
+O site é estático e roda na **Railway**, como Website estático (arquivos na borda, sem container), com o DNS na Cloudflare. Todo push na `main` publica. O `vercel.json` cuida dos endereços sem `.html`, do cache, dos cabeçalhos de segurança e do redirecionamento de `/projetos`; a 404 desenhada a Railway serve sozinha. O redirecionamento de `www` é uma Edge Rule do serviço na Railway, porque o `vercel.json` não enxerga o domínio.
 
 ## Por dentro
 
@@ -43,7 +43,7 @@ O site é estático e roda na **Railway**, num container do Caddy, com o DNS na 
 index.html               home
 projetos/*.html          um arquivo por estudo de caso
 links.html               a página de links (erickscur.com.br/links), o link da bio
-404.html                 página de erro (o Caddyfile aponta para ela)
+404.html                 página de erro (a Railway serve sozinha)
 assets/css/site.css      a folha principal, em camadas (@layer)
 assets/css/case.css      estilos dos estudos de caso
 assets/css/links.css     estilos da página de links
@@ -56,7 +56,7 @@ assets/vendor/           GSAP 3.15.0 (+ ScrollTrigger, SplitText, DrawSVG, Flip)
 assets/fonts/            Archivo e Martian Mono, variáveis, com subset
 assets/img/              foto recortada, sprite de logos e ícones, logos/ soltos, prévias (og/)
 sitemap.xml  robots.txt  favicon.svg  ícones  site.webmanifest
-Dockerfile  Caddyfile     o servidor
+vercel.json  package.json  regras de endereço e cabeçalho; comando que monta dist/
 
 scripts/  revisao/  docs/  README.md   ← ferramentas. Não entram na imagem.
 ```
@@ -68,11 +68,11 @@ Os SVGs de `docs/readme/` são gerados pelo `scripts/gerar.py` do repositório d
 <details>
 <summary><b>Ver o site localmente</b></summary>
 
-Os endereços não têm `.html`, então use o mesmo servidor da produção:
+Os endereços não têm `.html`, então monte a pasta e use um servidor que entenda isso:
 
 ```sh
-docker build -t erickscur-site . && docker run --rm -e PORT=8080 -p 8080:8080 erickscur-site
-# abra http://localhost:8080
+npm run build && npx serve dist
+# abra http://localhost:3000
 ```
 
 </details>
@@ -171,7 +171,7 @@ Fora dos marcadores:
 <details>
 <summary><b>Forçar atualização de CSS/JS</b></summary>
 
-O `Caddyfile` manda o navegador guardar CSS e JS por um ano. Quem garante a atualização é o `?v=` no fim do endereço:
+O `vercel.json` manda o navegador guardar CSS e JS por um ano. Quem garante a atualização é o `?v=` no fim do endereço:
 
 ```html
 <link rel="stylesheet" href="assets/css/site.css?v=2026.12.21">
@@ -184,9 +184,9 @@ Mudou CSS ou JS? Troque a data do `?v=` pela data do dia em **todas** as página
 <details>
 <summary><b>Deploy</b></summary>
 
-A Railway lê o `Dockerfile`, que copia só os arquivos do site para uma imagem do Caddy. Todo push na `main` gera um deploy.
+A Railway roda `npm run build` (`scripts/montar-site.sh`), que copia só os arquivos do site para `dist/`, e publica essa pasta. Todo push na `main` gera um deploy.
 
-Arquivo novo na raiz (um ícone, uma página)? Acrescente na linha `COPY` do `Dockerfile`. Página nova na raiz também entra na expressão `@comhtml` do `Caddyfile`, que redireciona o endereço antigo com `.html`.
+Arquivo novo na raiz (um ícone, uma página)? Acrescente na lista do `scripts/montar-site.sh`. O endereço com `.html` redireciona sozinho para o limpo (`cleanUrls`). No `vercel.json`, só a primeira regra de cabeçalho que casa é aplicada: a genérica fica por último.
 
 </details>
 

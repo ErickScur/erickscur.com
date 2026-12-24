@@ -4,3 +4,5 @@ __MACOSX/
 # capturas e vídeo de revisão: pesados e regeráveis
 revisao/shots/
 revisao/*.mp4
+# montado pelo scripts/montar-site.sh
+dist/

@@ -1,0 +1,7 @@
+{
+  "name": "erickscur.com",
+  "private": true,
+  "scripts": {
+    "build": "sh scripts/montar-site.sh"
+  }
+}
